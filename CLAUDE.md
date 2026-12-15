@@ -30,6 +30,7 @@ Goal: about 2 bookings a day at roughly $200 (40+ booked hours a week) by spring
 - /api/square-webhook: on a completed final payment over $75 (deposits skipped), schedules a review email 2 hours later through Resend; asks once per customer if REVIEW_KV is bound; stays off until google.reviewUrl is set.
 - /api/review-request: manual send, Bearer REVIEW_ADMIN_TOKEN, "test": true sends before the Google link exists.
 - Cloudflare secrets set: RESEND_API_KEY, BOOKING_FROM_EMAIL, BOOKING_TO_EMAIL, REVIEW_ADMIN_TOKEN.
+- Resend (team "tetherix"): andersondetail.com verified 2026-12-15 (DKIM resend._domainkey, CNAMEs send and rsend to *.forge.rmta.net, DMARC p=none, all DNS only in Cloudflare).
 
 ## To do, in order
 1. Fix email sending (waitlist and photo quote form returned "not switched on yet"). Create KV namespace anderson-reviews, add the REVIEW_KV binding to wrangler.toml, push.
