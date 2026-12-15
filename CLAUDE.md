@@ -33,7 +33,7 @@ Goal: about 2 bookings a day at roughly $200 (40+ booked hours a week) by spring
 - Resend (team "tetherix"): andersondetail.com verified 2026-12-15 (DKIM resend._domainkey, CNAMEs send and rsend to *.forge.rmta.net, DMARC p=none, all DNS only in Cloudflare).
 
 ## To do, in order
-1. Fix email sending (waitlist and photo quote form returned "not switched on yet"). Create KV namespace anderson-reviews, add the REVIEW_KV binding to wrangler.toml, push.
+1. DONE 2026-12-15: email sending works (waitlist test delivered to Dane and Carson), REVIEW_KV bound.
 2. Square: services menu at the site's prices, deposits on, email required at booking. Put the booking link into bookingUrl in business.ts (currently a Tetherix placeholder). Give Tetherix view only access. Create the developer app and webhook (payment.created, payment.updated to /api/square-webhook). Add secrets SQUARE_WEBHOOK_SIGNATURE_KEY and SQUARE_ACCESS_TOKEN.
 3. Google Voice number, then add it to business.ts.
 4. Fill in the remaining TODOs in business.ts: legal name, hours, owner name (Carson), about story.
