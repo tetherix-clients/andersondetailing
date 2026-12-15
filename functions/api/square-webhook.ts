@@ -9,25 +9,20 @@
  *   SQUARE_WEBHOOK_SIGNATURE_KEY  (secret) from the Square webhook subscription
  *   SQUARE_WEBHOOK_URL            exact notification URL registered in Square
  *                                 (defaults to https://andersondetail.com/api/square-webhook)
- *   SQUARE_ACCESS_TOKEN           (secret) read-only use: look up the customer's email/name
+ *   SQUARE_APP_SECRET + REVIEW_KV read only Square connection (src/lib/square.ts) to look up
+ *                                 the customer's email/name. No full access token is used.
  *   RESEND_API_KEY, BOOKING_FROM_EMAIL   same as the booking emails
  *   REVIEW_KV                     optional KV binding: ask each customer only once, ever
  */
 import { business } from '../../src/data/business';
 import { sendReviewEmail } from '../../src/lib/review-email';
+import { accessToken, readToken, squareApi, type SquareEnv } from '../../src/lib/square';
 
-interface KV {
-  get(key: string): Promise<string | null>;
-  put(key: string, value: string): Promise<void>;
-}
-
-interface Env {
+interface Env extends SquareEnv {
   SQUARE_WEBHOOK_SIGNATURE_KEY?: string;
   SQUARE_WEBHOOK_URL?: string;
-  SQUARE_ACCESS_TOKEN?: string;
   RESEND_API_KEY?: string;
   BOOKING_FROM_EMAIL?: string;
-  REVIEW_KV?: KV;
 }
 
 interface Ctx {
@@ -50,13 +45,19 @@ async function validSignature(key: string, url: string, body: string, signature:
 }
 
 async function squareCustomer(env: Env, id: string) {
-  if (!env.SQUARE_ACCESS_TOKEN || !id) return null;
-  const res = await fetch(`https://connect.squareup.com/v2/customers/${encodeURIComponent(id)}`, {
-    headers: { Authorization: `Bearer ${env.SQUARE_ACCESS_TOKEN}`, 'Square-Version': '2024-10-17' },
-  });
-  if (!res.ok) return null;
-  const { customer } = (await res.json()) as { customer?: { email_address?: string; given_name?: string } };
-  return customer ?? null;
+  if (!id) return null;
+  try {
+    const token = await accessToken(env);
+    if (!token) return null;
+    const { customer } = await squareApi<{ customer?: { email_address?: string; given_name?: string } }>(
+      token,
+      `/v2/customers/${encodeURIComponent(id)}`,
+    );
+    return customer ?? null;
+  } catch (err) {
+    console.error('square customer lookup failed', err);
+    return null;
+  }
 }
 
 export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
@@ -69,7 +70,7 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
     return json({ ok: false, error: 'bad signature' }, 401);
   }
 
-  let event: { type?: string; data?: { object?: { payment?: Record<string, any> } } };
+  let event: { type?: string; merchant_id?: string; data?: { object?: { payment?: Record<string, any> } } };
   try {
     event = JSON.parse(body);
   } catch {
@@ -80,6 +81,9 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
   const skip = (reason: string) => json({ ok: true, skipped: reason });
 
   if (event.type !== 'payment.created' && event.type !== 'payment.updated') return skip('event type');
+  // The app's webhook fires for every account connected to it; only act on Carson's.
+  const connected = await readToken(env);
+  if (!connected || event.merchant_id !== connected.merchant_id) return skip('not the connected account');
   const payment = event.data?.object?.payment;
   if (!payment || payment.status !== 'COMPLETED') return skip('not completed');
   if (!business.google.reviewUrl) return skip('google review link not set yet');

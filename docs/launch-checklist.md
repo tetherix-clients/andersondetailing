@@ -52,8 +52,8 @@ Run `npm run check:launch` at any time to see which placeholders are left.
    - Optional: Square’s embed widget `<script>` src in `square.embedSrc` to keep booking on
      `andersondetail.com/book` instead of linking out.
 5. Turn on Square’s booking confirmations + reminders (text and email).
-6. **Revenue-share reporting:** give Tetherix a limited-permission Square team login (reports
-   only) or a monthly export of online bookings, so Sourced Customers can be matched to sales.
+6. **Revenue-share reporting:** read only Square connection, no paid team seat
+   (`docs/square-connection.md`). Statement: `/api/square/statement?month=YYYY-MM`.
 
 ## D. Google
 

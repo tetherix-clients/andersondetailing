@@ -162,6 +162,27 @@ export const business = {
       'full-detail': '',
       'showroom-restoration': '',
     } as Record<string, string>,
+    /** Carson's Square location. The read only connection refuses any account that doesn't own it. */
+    locationId: 'L584JGBZ28H97',
+    /**
+     * Application ID of the Tetherix Square developer app (public, starts with
+     * "sq0idp-"). Its secret goes in the Cloudflare secret SQUARE_APP_SECRET.
+     * See docs/square-connection.md.
+     */
+    appId: '',
+  },
+
+  /**
+   * Tetherix deal, for the monthly statement (/api/square/statement).
+   * Net Profit = collected minus a flat 12% (tax and tips excluded).
+   * Tetherix share: 25% for months 1 to 12 after launch, 15% for months 13 to 24.
+   */
+  contract: {
+    netProfitHaircut: 0.12,
+    /** TODO: launch date (YYYY-MM-DD) once real booking is live. Until set, statements assume month 1 rate. */
+    launchDate: '' as string,
+    shareYear1: 0.25,
+    shareYear2: 0.15,
   },
 
   /**

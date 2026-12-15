@@ -32,13 +32,10 @@ Cloudflare → Storage → KV → create namespace `anderson-reviews`. Done: the
 Business Profile → Read reviews → **Get more reviews** → copy the link → paste into `google.reviewUrl` in `src/data/business.ts` → push to `main`. `/review` now goes to Google and automatic emails switch on.
 
 ### 4. Square (after Carson's Square account is live)
-1. developer.squareup.com → create an app (Production).
-2. Webhooks → Add subscription:
-   - URL: `https://andersondetail.com/api/square-webhook`
-   - Events: `payment.created`, `payment.updated`
-3. Copy the subscription's **Signature key** → Pages secret `SQUARE_WEBHOOK_SIGNATURE_KEY`.
-4. Credentials → Production access token → Pages secret `SQUARE_ACCESS_TOKEN` (used only to look up the customer's name and email).
-5. Redeploy. In Square's webhook page use **Send test event**: the response should be `200`.
+Follow `docs/square-connection.md`: one read only app, approved by Carson, plus the webhook
+(`payment.created`, `payment.updated` to `https://andersondetail.com/api/square-webhook`) and the
+secrets `SQUARE_APP_SECRET` and `SQUARE_WEBHOOK_SIGNATURE_KEY`. No personal access token.
+Webhook events from any account other than the connected one are ignored.
 
 The booking form must collect email (Square Appointments does by default), otherwise the webhook skips that customer.
 
