@@ -34,7 +34,7 @@ Goal: about 2 bookings a day at roughly $200 (40+ booked hours a week) by spring
 
 ## To do, in order
 1. DONE 2026-12-15: email sending works (waitlist test delivered to Dane and Carson), REVIEW_KV bound.
-2. Square: services menu at the site's prices, deposits on, email required at booking. Put the booking link into bookingUrl in business.ts (currently a Tetherix placeholder). Give Tetherix view only access. Create the developer app and webhook (payment.created, payment.updated to /api/square-webhook). Add secrets SQUARE_WEBHOOK_SIGNATURE_KEY and SQUARE_ACCESS_TOKEN.
+2. Square: DONE 2026-12-15: services and prices match, online booking on, flat deposits $25/$50/$75, 1 day cut off plus policy text, email collected by default, bookingUrl set to the book.squareup.com link. STILL TO DO: give Tetherix view only access. Create the developer app and webhook (payment.created, payment.updated to /api/square-webhook). Add secrets SQUARE_WEBHOOK_SIGNATURE_KEY and SQUARE_ACCESS_TOKEN.
 3. Google Voice number, then add it to business.ts.
 4. Fill in the remaining TODOs in business.ts: legal name, hours, owner name (Carson), about story.
 5. Pickup copy and fee table once Dane gives the radius and fee.
