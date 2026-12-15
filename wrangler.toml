@@ -2,3 +2,8 @@
 name = "andersondetail"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
+
+# Review requests: remembers who was already asked (see docs/review-requests.md).
+[[kv_namespaces]]
+binding = "REVIEW_KV"
+id = "0b802ae2c7774cec8e8cf8a26f2253d5"

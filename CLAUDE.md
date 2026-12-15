@@ -17,8 +17,9 @@ Goal: about 2 bookings a day at roughly $200 (40+ booked hours a week) by spring
 
 ## Code and hosting
 - This folder is the repo tetherix-clients/andersondetailing. Astro static site plus Cloudflare Pages Functions in functions/api/. Production branch is main; ignore the old claude/... branches.
-- Cloudflare Pages project "andersondetail", auto deploys on push to main.
+- Cloudflare Pages project "andersondetailing" (Carter's account cshupe16@gmail.com), connected to tetherix-clients/andersondetailing, auto deploys on push to main, serves andersondetail.com. The older project "andersondetail" is stale (old cshupe16-maker repo, pages.dev only); ignore it.
 - wrangler.toml manages environment variables, so the dashboard can only add Secrets. KV bindings must go in wrangler.toml.
+- REVIEW_KV is bound to KV namespace anderson-reviews (id 0b802ae2c7774cec8e8cf8a26f2253d5) in wrangler.toml.
 - Business config: src/data/business.ts. Launch steps: docs/launch-checklist.md and `npm run check:launch`. Review system: docs/review-requests.md. Google setup: docs/google-setup.md.
 - Indexing is intentionally off (sitewide noindex) until PUBLIC_ALLOW_INDEXING=true is set. Only turn it on after real booking works.
 

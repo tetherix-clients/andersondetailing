@@ -26,7 +26,7 @@ Nothing sends automatically until `google.reviewUrl` is set, so no customer ever
 3. Redeploy.
 
 ### 2. Ask each customer only once
-Cloudflare → Storage → KV → create namespace `anderson-reviews`. Pages project → Settings → Bindings → add KV binding `REVIEW_KV` → that namespace. Redeploy.
+Cloudflare → Storage → KV → create namespace `anderson-reviews`. Done: the `REVIEW_KV` binding lives in wrangler.toml (namespace id 0b802ae2c7774cec8e8cf8a26f2253d5).
 
 ### 3. Google review link (after the Business Profile is verified)
 Business Profile → Read reviews → **Get more reviews** → copy the link → paste into `google.reviewUrl` in `src/data/business.ts` → push to `main`. `/review` now goes to Google and automatic emails switch on.
