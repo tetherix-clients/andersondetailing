@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { business, showPhone } from '../data/business';
-import { packages, conditionDisclaimer } from '../data/services';
-const updated = 'December 7, 2026';
+import { packages, conditionDisclaimer, squarePolicy } from '../data/services';
+const updated = 'December 15, 2026';
 ---
 
 <Base title="Terms, Booking Policy & SMS Terms" description={`Booking & deposit policy, service terms and SMS terms for ${business.name}.`}>
@@ -15,14 +15,13 @@ const updated = 'December 7, 2026';
         <p>These terms apply when you book or receive services from {business.name} or use {business.domain}.</p>
 
         <h2 id="booking-policy">Booking &amp; Deposit Policy</h2>
+        <p>A deposit is required to hold your appointment: {packages.map((p) => `$${p.deposit} for ${p.name}`).join(', ')}. You pay it when you book through our Square booking page.</p>
+        <p>Our cancellation and refund policy, exactly as shown on our booking page and in your confirmation email:</p>
         <ul>
-          <li><strong>Deposits.</strong> A deposit is required to hold your appointment: {packages.map((p) => `$${p.deposit} for ${p.name}`).join(', ')}. Your deposit is credited in full toward your final bill.</li>
-          <li><strong>Rescheduling.</strong> If you reschedule 24 or more hours before your appointment, your deposit rolls over to the new date at no charge.</li>
-          <li><strong>Late cancellations and no-shows.</strong> If you cancel with less than 24 hours’ notice, or do not show up, your deposit is forfeited and rebooking requires a new deposit.</li>
-          <li><strong>Grace period.</strong> We will wait 15 minutes past the scheduled arrival or drop-off time before marking an appointment as a no-show.</li>
-          <li><strong>Weather and safety.</strong> If we need to move your appointment because of severe weather or safety concerns, you may choose a free reschedule or a full refund of your deposit.</li>
-          <li><strong>Agreement.</strong> By checking the policy box when you book, you agree to this Booking &amp; Deposit Policy.</li>
+          <li>{squarePolicy.cutoff}</li>
+          {squarePolicy.terms.map((line) => <li>{line}</li>)}
         </ul>
+        <p>By booking an appointment, you agree to this policy.</p>
 
         <h2>Pricing</h2>
         <p>Package prices are based on vehicle size and listed on our website. {conditionDisclaimer} Add-ons are priced as listed; heavy pet hair removal is billed hourly and quoted on arrival. The remaining balance is due when the service is complete.</p>

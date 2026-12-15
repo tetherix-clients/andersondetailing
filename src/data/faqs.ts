@@ -1,5 +1,5 @@
 import { business, replyBy } from './business';
-import { conditionDisclaimer, packages } from './services';
+import { conditionDisclaimer, packages, squarePolicy } from './services';
 
 /** General FAQs (home + /faq). Rendered with FAQPage structured data. */
 export const faqs: { q: string; a: string }[] = [
@@ -31,7 +31,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'What if I need to reschedule or cancel?',
-    a: 'Reschedule 24 or more hours ahead and your deposit rolls over to the new date at no charge. Cancellations with less than 24 hours notice, or no-shows, forfeit the deposit. If we have to move your appointment for severe weather or safety, you get a free reschedule or a full deposit refund.',
+    a: [squarePolicy.cutoff, ...squarePolicy.terms.slice(1)].join(' '),
   },
   {
     q: 'What if my vehicle is really dirty?',

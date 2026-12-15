@@ -272,17 +272,26 @@ export const compareGroups: { name: string; rows: CompareRow[] }[] = [
 ];
 
 /**
- * Booking & Deposit Policy — shown on the booking form (required checkbox)
- * and in full on /terms#booking-policy.
+ * Cancellation and refund policy, word for word as saved in Carson's Square
+ * (Appointments → Settings → Payments & cancellations). Square shows it on the
+ * booking page and in confirmation emails. If you change it here, change it in
+ * Square too (and the reverse), so the two never disagree.
  */
-export const depositPolicy = {
-  summary: [
+export const squarePolicy = {
+  /** Square writes this line itself from the "1 day" cut off time. */
+  cutoff: 'We ask that you please reschedule or cancel at least 1 day before the beginning of your appointment.',
+  /** Typed into both "Refund policy" (deposit dialog) and "Add to your cancellation policy". */
+  terms: [
     'Your deposit is credited in full toward your final bill.',
     'Reschedule 24+ hours ahead and your deposit rolls over at no charge.',
     'Cancellations under 24 hours, or no-shows, forfeit the deposit.',
-    'We wait 15 minutes past your scheduled time before marking a no-show.',
     'If we move your appointment for severe weather or safety, you get a free reschedule or a full deposit refund.',
   ],
+};
+
+/** Short policy list on /book. Same sentences as Square. */
+export const depositPolicy = {
+  summary: squarePolicy.terms,
 };
 
 export const conditionDisclaimer =
