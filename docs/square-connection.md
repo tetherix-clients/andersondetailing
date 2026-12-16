@@ -23,6 +23,8 @@ It powers two things:
 Scopes asked for: `MERCHANT_PROFILE_READ PAYMENTS_READ ORDERS_READ CUSTOMERS_READ APPOINTMENTS_READ APPOINTMENTS_ALL_READ`.
 
 ## Setup (once)
+All done 2026-12-15. Secrets set in Cloudflare, Carson approved, token saved in REVIEW_KV (square:oauth) for merchant MLVESFRR69T49. Steps kept for reference.
+
 1. Done: developer.squareup.com, signed in as Carson → app "Tetherix Reporting" (free), redirect URL and webhook "review-emails" set.
 2. Production → **OAuth**:
    - Redirect URL: `https://andersondetail.com/api/square/callback`

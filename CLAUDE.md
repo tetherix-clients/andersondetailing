@@ -3,7 +3,7 @@
 ## Who and what
 Client: Carson Anderson, Anderson Auto Detailing, Ogden UT. LLC just filed (ask Dane for the exact legal name). Instagram @andersonautodetailing_ogden.
 Tetherix Studio LLC (Dane Dykman and Carter Shupe) built and runs his website, booking, Google profile and automations.
-Signed deal: $450 setup. Tetherix gets 25% of Net Profit on every job for months 1 to 12 after launch, 15% for months 13 to 24, then renegotiate. Net Profit = amount collected minus a flat 12% (tax and tips excluded). Every customer must book or be recorded in Carson's Square. Deposits: $25 Express, $50 Full, $75 Showroom. Tetherix gets view only Square access and sends a monthly statement by the 5th.
+Signed deal: $450 setup. Tetherix gets 25% of Net Profit on every job for months 1 to 12 after launch, 15% for months 13 to 24, then renegotiate. Net Profit = amount collected minus a flat 12% (tax and tips excluded). Every customer must book or be recorded in Carson's Square. Deposits: $25 Express, $50 Full, $75 Showroom. Tetherix gets view only Square access (done as a free read only connection, see Square below) and sends a monthly statement by the 5th.
 Goal: about 2 bookings a day at roughly $200 (40+ booked hours a week) by spring 2027 so Carson can detail full time. Rank top 3 in the Google Map Pack and show up in AI recommendations for Ogden detailing searches.
 
 ## Business facts
@@ -29,12 +29,23 @@ Goal: about 2 bookings a day at roughly $200 (40+ booked hours a week) by spring
 - andersondetail.com/review: thank you placeholder now, auto redirects to Google once google.reviewUrl is set.
 - /api/square-webhook: on a completed final payment over $75 (deposits skipped), schedules a review email 2 hours later through Resend; asks once per customer if REVIEW_KV is bound; stays off until google.reviewUrl is set.
 - /api/review-request: manual send, Bearer REVIEW_ADMIN_TOKEN, "test": true sends before the Google link exists.
+- /api/square/statement?month=YYYY-MM (Bearer REVIEW_ADMIN_TOKEN, add &format=csv for a spreadsheet): monthly collected, net profit and Tetherix share. Tetherix share is 0 until contract.launchDate is set.
+- Terms page and FAQ use the exact cancellation and weather wording saved in Square.
 - Cloudflare secrets set: RESEND_API_KEY, BOOKING_FROM_EMAIL, BOOKING_TO_EMAIL, REVIEW_ADMIN_TOKEN, SQUARE_APP_SECRET, SQUARE_WEBHOOK_SIGNATURE_KEY.
 - Resend (team "tetherix"): andersondetail.com verified 2026-12-15 (DKIM resend._domainkey, CNAMEs send and rsend to *.forge.rmta.net, DMARC p=none, all DNS only in Cloudflare).
 
+## Square
+- Carson's Square, location L584JGBZ28H97, merchant MLVESFRR69T49. Services and prices match the contract, online booking on, flat deposits $25/$50/$75, 1 day cut off plus cancellation and weather policy, email collected by default. bookingUrl in business.ts is the book.squareup.com link.
+- Drop off address goes out only in the "accepted" and "accepted with changes" confirmation emails (Communications, Custom notifications). Never on the public booking page or the site. Not yet confirmed on a real booking; check the first one.
+- Availability currently only Mon to Wed 8 AM to 6 PM. Fix when Carson gives his hours (to do 4).
+- No paid team seat and no personal access token. One free developer app on Carson's developer account, "Tetherix Reporting" (app ID sq0idp-MahbopWY7FJqrOP7vM5S2w), with read only OAuth: merchant profile, payments, orders, customers, appointments. Redirect /api/square/callback. Webhook subscription "review-emails" (payment.created, payment.updated) to /api/square-webhook.
+- Connected 2026-12-15: Carson clicked Allow at /api/square/connect. Token lives in REVIEW_KV key square:oauth and renews itself about 7 days before it expires. If it ever breaks, just open /api/square/connect again while signed in as Carson.
+- Ignore the "active token" Square shows on the app's OAuth page from before the connection; that is Square's own owner token, never used.
+- Details and math: docs/square-connection.md.
+
 ## To do, in order
 1. DONE 2026-12-15: email sending works (waitlist test delivered to Dane and Carson), REVIEW_KV bound.
-2. Square: DONE 2026-12-15: services and prices match, online booking on, flat deposits $25/$50/$75, 1 day cut off plus policy text, email collected by default, bookingUrl set to the book.squareup.com link. Confirmation emails (accepted, accepted with changes) carry the drop off address; it stays off the public booking page. No paid view only seat and no personal access token: one free Tetherix Square app with a read only OAuth connection powers review emails and the monthly statement (docs/square-connection.md, code built). App "Tetherix Reporting" (sq0idp-MahbopWY7FJqrOP7vM5S2w) created 2026-12-15 on Carson's developer account with redirect /api/square/callback and webhook "review-emails" (payment.created, payment.updated). Secrets set and verified 2026-12-15 (connect redirects to Square, webhook rejects unsigned calls). STILL TO DO: Carson approves at /api/square/connect. Set contract.launchDate on launch day.
+2. DONE 2026-12-15: Square set up and connected (see Square above). Only thing left: set contract.launchDate in business.ts on launch day.
 3. Google Voice number, then add it to business.ts.
 4. Fill in the remaining TODOs in business.ts: legal name, hours, owner name (Carson), about story.
 5. Pickup copy and fee table once Dane gives the radius and fee.
