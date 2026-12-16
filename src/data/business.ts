@@ -169,7 +169,7 @@ export const business = {
      * "sq0idp-"). Its secret goes in the Cloudflare secret SQUARE_APP_SECRET.
      * See docs/square-connection.md.
      */
-    appId: '',
+    appId: 'sq0idp-MahbopWY7FJqrOP7vM5S2w',
   },
 
   /**
