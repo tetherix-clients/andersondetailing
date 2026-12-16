@@ -1,6 +1,7 @@
 # Square read only connection
 
-One free Square developer app, owned by Tetherix, that Carson approves once on
+One free Square developer app ("Tetherix Reporting", app ID sq0idp-MahbopWY7FJqrOP7vM5S2w,
+created on Carson's own developer account) that Carson approves once on
 Square's own approval screen. It replaces both a paid "view only" team seat and
 a personal access token (which would give full control of his account).
 
@@ -22,7 +23,7 @@ It powers two things:
 Scopes asked for: `MERCHANT_PROFILE_READ PAYMENTS_READ ORDERS_READ CUSTOMERS_READ APPOINTMENTS_READ APPOINTMENTS_ALL_READ`.
 
 ## Setup (once)
-1. developer.squareup.com, signed in as Tetherix → **Create app** "Tetherix Reporting" (free).
+1. Done: developer.squareup.com, signed in as Carson → app "Tetherix Reporting" (free), redirect URL and webhook "review-emails" set.
 2. Production → **OAuth**:
    - Redirect URL: `https://andersondetail.com/api/square/callback`
    - Copy the **Application ID** (starts `sq0idp-`) into `square.appId` in `src/data/business.ts` (it is public).
